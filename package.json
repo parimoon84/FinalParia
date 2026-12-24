@@ -5,7 +5,7 @@
     "vite": "^8.4.2"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
     "watch:tw": "npx @tailwindcss/cli  -i ./style.css -o ./output.css --watch"

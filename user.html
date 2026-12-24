@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | NFT Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { base: '#2B2B2B', card: '#3B3B3B', accent: '#A259FF' },
+      fontFamily: { sans: ['Work Sans', 'sans-serif'], mono: ['Space Mono', 'monospace'] }
+    } } }
+  </script>
+</head>
+<body class="flex min-h-screen flex-col bg-base font-sans text-white">
+
+  <!-- Header -->
+  <!-- <header class="sticky top-0 z-20 bg-base">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+            <a href="#" class="flex items-center gap-3 font-mono text-xl font-bold">
+          <img class="h-8 w-8" src="assets/icons/categories/Storefront.png" alt="" />
+          NFT Marketplace
+        </a>
+      <nav class="hidden items-center gap-8 font-semibold md:flex">
+        <a href="index.html#trending" class="hover:text-accent">Marketplace</a>
+        <a href="index.html#creators" class="hover:text-accent">Rankings</a>
+        <button class="wallet hover:text-accent">Connect a wallet</button>
+        <a href="index.html" class=" inline-flex items-center gap-2 rounded-2xl bg-accent px-7 py-3">
+          <img src="assets/icons/categories/User.png" alt="" class="h-5 w-5">
+          Sign Up
+        </a>
+      </nav>
+      <button id="menuBtn" class="text-3xl md:hidden" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    </div>
+    <nav id="mobileMenu" class="hidden flex-col gap-4 px-5 pb-5 font-semibold md:hidden">
+      <a href="index.html#trending">Marketplace</a>
+      <a href="index.html#creators">Rankings</a>
+      <button class="wallet text-left">Connect a wallet</button>
+      <a href="user.html" class="rounded-2xl bg-accent py-3 text-center">Sign Up</a>
+    </nav>
+  </header> -->
+  <header class="sticky top-0 z-20 bg-base">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+    <a href="index.html" class="flex items-center gap-3 font-mono text-xl font-bold">
+      <img class="h-8 w-8" src="assets/icons/categories/Storefront.png" alt="" />
+      NFT Marketplace
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-8 font-semibold lg:flex">
+      <a href="index.html#trending" class="hover:text-accent">Marketplace</a>
+      <a href="index.html#creators" class="hover:text-accent">Rankings</a>
+      <button class="wallet hover:text-accent">Connect a wallet</button>
+      <a href="user.html" class="inline-flex items-center gap-2 rounded-2xl bg-accent px-7 py-3">
+        <img src="assets/icons/categories/User.png" alt="" class="h-5 w-5">
+        Sign Up
+      </a>
+    </nav>
+
+    <!-- Mobile / Tablet Button -->
+    <button id="menuBtn" href="user.html" class="lg:hidden" aria-label="Create account">
+      <img class="h-11 w-11 rounded-2xl" src="assets/images/nfts/nav menu.png" alt="" />
+    </button>
+  </div>
+
+  <!-- Mobile Navigation -->
+  <nav id="mobileMenu" class="hidden flex-col gap-4 px-5 pb-5 font-semibold lg:hidden">
+    <a href="index.html#trending">Marketplace</a>
+    <a href="index.html#creators">Rankings</a>
+    <button class="wallet text-left">Connect a wallet</button>
+  </nav>
+</header>
+
+  <!-- Main -->
+  <main class="grid flex-1 md:grid-cols-2">
+    <!-- <img src="assets/images/nfts/22.png" alt="Astronauts and spaceship" class="h-64 w-full object-cover md:h-full"> -->
+<img src="assets/images/nfts/22.png" alt="Astronauts and spaceship" class="h-72 w-full object-cover sm:h-96 md:h-full md:min-h-[480px]">
+    <section class="flex items-center justify-center px-6 py-12 md:px-10 lg:px-16">
+      <div class="w-full max-w-sm">
+        <h1 class="text-4xl font-semibold md:text-5xl">Create Account</h1>
+        <p class="mt-5 text-lg leading-8 text-gray-200">Welcome! Enter your details and start creating, collecting and selling NFTs.</p>
+
+        <form id="signupForm" class="mt-8 space-y-4" novalidate>
+          <div>
+            <label class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-gray-500">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+              <input name="username" type="text" placeholder="Username" autocomplete="username" class="w-full bg-transparent text-black outline-none placeholder:text-gray-500">
+            </label>
+            <p class="error mt-1 min-h-[1rem] pl-4 text-xs text-red-400"></p>
+          </div>
+          <div>
+            <label class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-gray-500">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <input name="email" type="email" placeholder="Email Address" autocomplete="email" class="w-full bg-transparent text-black outline-none placeholder:text-gray-500">
+            </label>
+            <p class="error mt-1 min-h-[1rem] pl-4 text-xs text-red-400"></p>
+          </div>
+          <div>
+            <label class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-gray-500">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+              <input name="password" type="password" placeholder="Password" autocomplete="new-password" class="w-full bg-transparent text-black outline-none placeholder:text-gray-500">
+            </label>
+            <p class="error mt-1 min-h-[1rem] pl-4 text-xs text-red-400"></p>
+          </div>
+          <div>
+            <label class="flex items-center gap-3 rounded-full bg-white px-4 py-3 text-gray-500">
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+              <input name="confirm" type="password" placeholder="Confirm Password" autocomplete="new-password" class="w-full bg-transparent text-black outline-none placeholder:text-gray-500">
+            </label>
+            <p class="error mt-1 min-h-[1rem] pl-4 text-xs text-red-400"></p>
+          </div>
+
+          <button class="mt-4 w-full rounded-full bg-accent py-3 font-semibold transition hover:opacity-90">Create account</button>
+          <p id="formMsg" class="min-h-[1.25rem] text-sm text-green-400" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-card">
+    <div class="mx-auto grid max-w-5xl gap-10 px-5 py-10 sm:grid-cols-2 md:grid-cols-4">
+      <div>
+              <p class="flex items-center gap-3 font-mono text-lg font-bold">
+          <img class="h-8 w-8" src="assets/icons/categories/Storefront.png" alt="" />
+          NFT Marketplace
+        </p>
+        <p class="mt-4 text-gray-300">NFT Marketplace UI created with Anima for Figma.</p>
+        <p class="mt-4 text-gray-300">Join our community</p>
+        <div class="mt-2 flex gap-4">
+          <img src="assets/icons/categories/DiscordLogo.png" alt="Discord">
+          <img src="assets/icons/categories/YoutubeLogo.png" alt="YouTube">
+          <img src="assets/icons/categories/TwitterLogo.png" alt="Twitter">
+          <img src="assets/icons/categories/InstagramLogo.png" alt="Instagram">
+        </div>
+      </div>
+      <div>
+        <h3 class="font-mono text-lg font-bold">Explore</h3>
+        <div class="mt-4 flex flex-col gap-3 text-gray-300">
+          <a href="index.html#trending" class="hover:text-accent">Marketplace</a>
+          <a href="index.html#creators" class="hover:text-accent">Rankings</a>
+          <button class="wallet text-left hover:text-accent">Connect a wallet</button>
+        </div>
+      </div>
+      <div class="sm:col-span-2">
+        <h3 class="font-mono text-lg font-bold">Join Our Weekly Digest</h3>
+        <p class="mt-4 text-gray-300">Get exclusive promotions &amp; updates straight to your inbox.</p>
+        <form class="subscribe mt-6 max-w-md" novalidate>
+          <div class="flex overflow-hidden rounded-2xl bg-white">
+            <input type="email" aria-label="Email" placeholder="Enter your email here" class="min-w-0 flex-1 px-5 py-4 text-black outline-none">
+            <button class="rounded-2xl bg-accent px-6 font-semibold">Subscribe</button>
+          </div>
+          <p class="msg mt-2 h-5 text-sm" role="status"></p>
+        </form>
+      </div>
+    </div>
+    <p class="mx-auto max-w-5xl border-t border-gray-500 px-5 py-4 text-sm text-gray-400">&copy; NFT Market. Use this template freely.</p>
+  </footer>
+
+  <!-- <script src="script.js"></script> -->
+   <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+
+      const willOpen = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", !willOpen);
+      mobileMenu.classList.toggle("flex", willOpen);
+      menuBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,14 +1,512 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFT Marketplace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { base: '#2B2B2B', card: '#3B3B3B', accent: '#A259FF' },
+      fontFamily: { sans: ['Work Sans', 'sans-serif'], mono: ['Space Mono', 'monospace'] }
+    } } }
+  </script>
+</head>
+<body class="bg-base font-sans text-white">
 
-    <link rel="stylesheet" href="style.css" />
+<header class="bg-base sticky top-0 z-20">
+      <div
+        class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+      >
+        <a href="#" class="flex items-center gap-3 font-mono text-xl font-bold">
+          <img class="h-8 w-8" src="assets/icons/categories/Storefront.png" alt="" />
+          NFT Marketplace
+        </a>
 
-    <script type="module" src="script.js"></script>
+        <!-- Desktop Navigation -->
+        <nav class="hidden items-center gap-8 font-semibold lg:flex">
+          <a href="#trending" class="hover:text-accent"> Marketplace </a>
 
-    <title>NFT Marketplace</title>
-  </head>
-  <body></body>
+          <a href="#creators" class="hover:text-accent"> Rankings </a>
+
+          <button class="wallet hover:text-accent text-left">
+            Connect a wallet
+          </button>
+
+          <a
+            href="user.html"
+            class="Signup bg-accent flex items-center gap-2 rounded-2xl px-5 py-4 font-mono text-xl font-bold"
+          >
+            <img class="h-5 w-5" src="assets/icons/categories/User.png" alt="" />
+            Sign Up
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <!-- <button
+          id="menuBtn"
+          class="text-3xl md:hidden"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <img
+            class="h-11 w-11 rounded-2xl"
+            src="assets/images/nfts/nav menu.png"
+            alt=""
+          />
+        </button> -->
+        <a id="menuBtn" href="user.html" class="lg:hidden" aria-label="Create account">
+          <img
+            class="h-11 w-11 rounded-2xl"
+            src="assets/images/nfts/nav menu.png"
+            alt=""
+          />
+        </a>
+      
+
+      </div>
+
+      <!-- Mobile Navigation -->
+      <nav id="mobileMenu" class="hidden flex-col gap-4 px-5 pb-5 lg:hidden">
+        <a href="#trending" class="hover:text-accent"> Marketplace </a>
+
+        <a href="#creators" class="hover:text-accent"> Rankings </a>
+
+        <button class="wallet hover:text-accent text-left">
+          Connect a wallet
+        </button>
+
+        <button class="signup bg-accent rounded-2xl py-3 font-semibold">
+          Sign Up
+        </button>
+      </nav>
+    </header>
+
+
+  <main>
+    <!-- <section class="mx-auto max-w-5xl px-5 grid items-center gap-10 py-10 md:grid-cols-2">
+      <div>
+        <h1 class="text-4xl font-semibold leading-tight md:text-6xl md:leading-tight">Discover Digital Art &amp; Collect NFTs</h1>
+        <p class="mt-4 text-lg text-gray-200">NFT Marketplace UI created with Anima for Figma. Collect, buy and sell art from more than 20k NFT artists.</p>
+        <a href="#trending" class="mt-6  inline-flex items-center gap-2  rounded-2xl bg-accent px-10 py-4 font-semibold hover:opacity-90" >
+        <img src="assets/icons/categories/RocketLaunch.png" class="h-5 w-5">Get Started
+        
+        </a>
+        
+        <dl class="mt-6 flex gap-10 font-mono">
+          <div><dt class="text-2xl font-bold">240k+</dt><dd class="font-sans">Total Sale</dd></div>
+          <div><dt class="text-2xl font-bold">100k+</dt><dd class="font-sans">Auctions</dd></div>
+          <div><dt class="text-2xl font-bold">240k+</dt><dd class="font-sans">Artists</dd></div>
+        </dl>
+      </div>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1">
+        <img src="assets/images/nfts/Image Placeholder.png" alt="Space Walking" class="w-full">
+        <div class="p-5"><h3 class="text-xl font-semibold">Space Walking</h3>
+          <p class="mt-2 flex items-center gap-3"><img src="assets/images/creators/animakid.png" alt="" class="h-6 w-6 rounded-full">Animakid</p></div>
+      </article> -->
+      <section class="mx-auto grid max-w-5xl gap-y-8 px-5 py-10 md:grid-cols-2 md:gap-x-10 md:gap-y-0">
+
+  <div class="md:col-start-1 md:row-start-1 md:self-end md:pb-3">
+    <h1 class="text-4xl font-semibold leading-tight md:text-6xl md:leading-tight">Discover Digital Art &amp; Collect NFTs</h1>
+    <p class="mt-4 text-lg text-gray-200">NFT Marketplace UI created with Anima for Figma. Collect, buy and sell art from more than 20k NFT artists.</p>
+  </div>
+
+  <article class="overflow-hidden rounded-2xl bg-card transition hover:-translate-y-1 md:col-start-2 md:row-span-2 md:row-start-1 md:self-center">
+    <img src="assets/images/nfts/Image Placeholder.png" alt="Space Walking" class="w-full">
+    <div class="p-5">
+      <h3 class="text-xl font-semibold">Space Walking</h3>
+      <p class="mt-2 flex items-center gap-3"><img src="assets/images/creators/animakid.png" alt="" class="h-6 w-6 rounded-full">Animakid</p>
+    </div>
+  </article>
+
+  <div class="md:col-start-1 md:row-start-2 md:self-start md:pt-3">
+    <a href="#trending" class="inline-flex items-center gap-2 rounded-2xl bg-accent px-10 py-4 font-semibold hover:opacity-90">
+      <img src="assets/icons/categories/RocketLaunch.png" alt="" class="h-5 w-5">Get Started
+    </a>
+    <dl class="mt-6 flex gap-10 font-mono">
+      <div><dt class="text-2xl font-bold">240k+</dt><dd class="font-sans">Total Sale</dd></div>
+      <div><dt class="text-2xl font-bold">100k+</dt><dd class="font-sans">Auctions</dd></div>
+      <div><dt class="text-2xl font-bold">240k+</dt><dd class="font-sans">Artists</dd></div>
+    </dl>
+  </div>
+
+</section>
+    </section>
+
+    <section id="trending" class="mx-auto max-w-5xl px-5 py-12"><div class="mb-8 flex items-end justify-between gap-4"><div><h2 class="text-3xl font-semibold">Trending Collection</h2><p class="mt-2 text-gray-300">Checkout our weekly updated trending collection.</p></div></div>
+      <div id="collectionsList" class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <article>
+        <img src="assets/images/collections/dsgn-animals-1.png" alt="DSGN Animals" class="w-full aspect-square rounded-2xl object-cover">
+        <div class="mt-3 grid grid-cols-3 gap-3">
+          <img src="assets/images/collections/dsgn-animals-2.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <img src="assets/images/collections/dsgn-animals-3.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <span class="grid place-items-center rounded-2xl bg-accent font-mono font-bold">1025+</span>
+        </div>
+        <h3 class="mt-3 text-xl font-semibold">DSGN Animals</h3>
+        <p class="mt-1 flex items-center gap-2"><img src="assets/images/creators/mrfox.png" alt="" class="h-6 w-6 rounded-full">MrFox</p>
+      </article>
+      <article>
+        <img src="assets/images/collections/magic-mushrooms-1.png" alt="Magic Mushrooms" class="w-full aspect-square rounded-2xl object-cover">
+        <div class="mt-3 grid grid-cols-3 gap-3">
+          <img src="assets/images/collections/magic-mushrooms-2.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <img src="assets/images/collections/magic-mushrooms-3.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <span class="grid place-items-center rounded-2xl bg-accent font-mono font-bold">1025+</span>
+        </div>
+        <h3 class="mt-3 text-xl font-semibold">Magic Mushrooms</h3>
+        <p class="mt-1 flex items-center gap-2"><img src="assets/images/creators/shroomie.png" alt="" class="h-6 w-6 rounded-full">Shroomie</p>
+      </article>
+      <article>
+        <img src="assets/images/collections/disco-machines-1.png" alt="Disco Machines" class="w-full aspect-square rounded-2xl object-cover">
+        <div class="mt-3 grid grid-cols-3 gap-3">
+          <img src="assets/images/collections/disco-machines-2.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <img src="assets/images/collections/disco-machines-3.png" alt="" class="w-full aspect-square rounded-2xl object-cover">
+          <span class="grid place-items-center rounded-2xl bg-accent font-mono font-bold">1025+</span>
+        </div>
+        <h3 class="mt-3 text-xl font-semibold">Disco Machines</h3>
+        <p class="mt-1 flex items-center gap-2"><img src="assets/images/creators/Avatar.png" alt="" class="h-6 w-6 rounded-full">BeKind2Robots</p>
+      </article>
+      </div>
+    </section>
+
+    <!-- <section id="creators" class="mx-auto max-w-5xl px-5 py-12"><div class="mb-8 flex items-end justify-between gap-4"><div><h2 class="text-3xl font-semibold">Top Creators</h2>
+      <p class="mt-2 text-gray-300">Checkout top rated creators on the NFT Marketplace</p></div>
+      <button class="hidden sm:block items-center gap-2 rounded-2xl border-2 border-accent px-8 py-3 font-semibold hover:bg-accent"><img src="assets/icons/categories/RocketLaunch2.png" alt="" class="h-5 w-5">View Rankings</button></div> -->
+           <section id="creators" class="mx-auto max-w-5xl px-5 py-12">
+        <div class="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <h2 class="text-3xl font-semibold">Top Creators</h2>
+
+            <p class="mt-2 text-gray-300">
+              Checkout top rated creators on the NFT Marketplace
+            </p>
+          </div>
+
+          <button
+            class="border-2 border-accent flex items-center gap-3 rounded-2xl px-8 py-3 font-semibold text-xl hover:bg-accent"
+          >
+            <img src="assets/icons/categories/RocketLaunch2.png" alt="" />
+            View Rankings
+          </button>
+        </div>
+      
+      <div id="creatorsList" class="grid grid-cols-2 gap-6 md:grid-cols-4">
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">1</span>
+        <img src="assets/images/creators/keepitreal.png" alt="Keepitreal" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Keepitreal</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">2</span>
+        <img src="assets/images/creators/digilab.png" alt="DigiLab" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">DigiLab</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">3</span>
+        <img src="assets/images/creators/gravityone.png" alt="GravityOne" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">GravityOne</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">4</span>
+        <img src="assets/images/creators/juanie.png" alt="Juanie" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Juanie</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">5</span>
+        <img src="assets/images/creators/bluewhale.png" alt="BlueWhale" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">BlueWhale</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">6</span>
+        <img src="assets/images/creators/mrfox.png" alt="Mr Fox" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Mr Fox</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">7</span>
+        <img src="assets/images/creators/shroomie.png" alt="Shroomie" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Shroomie</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">8</span>
+        <img src="assets/images/creators/robotica.png" alt="Robotica" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Robotica</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">9</span>
+        <img src="assets/images/creators/rustyrobot.png" alt="RustyRobot" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">RustyRobot</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">10</span>
+        <img src="assets/images/creators/animakid.png" alt="Animakid" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Animakid</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">11</span>
+        <img src="assets/images/creators/dotgu.png" alt="Dotgu" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Dotgu</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 relative p-5 text-center">
+        <span class="absolute left-4 top-4 grid h-7 w-7 place-items-center rounded-full bg-base font-mono text-sm text-gray-400">12</span>
+        <img src="assets/images/creators/ghiblier.png" alt="Ghiblier" class="mx-auto h-24 w-24 rounded-full">
+        <h3 class="mt-4 text-lg font-semibold">Ghiblier</h3>
+        <p class="text-sm text-gray-400">Total Sales: <span class="font-mono text-white">34.53 ETH</span></p>
+      </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-5 py-12"><div class="mb-8 flex items-end justify-between gap-4"><div><h2 class="text-3xl font-semibold">Browse Categories</h2></div></div>
+
+      <div id="categoriesList"  class="grid grid-cols-2 gap-6 md:grid-cols-4">
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/art.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/art.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Art</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/collectibles.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/collectibles.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Collectibles</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/music.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/music.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Music</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/photography.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/photography.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Photography</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/video.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/video.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Video</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/utility.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/utility.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Utility</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/sport.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/sport.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Sport</h3>
+  </a>
+
+  <a href="#" class="block overflow-hidden rounded-2xl bg-card">
+    <div class="relative aspect-square overflow-hidden">
+      <img src="assets/images/categories/virtual-worlds.png" alt="" class="h-full w-full scale-125 object-cover blur-sm">
+      <img src="assets/icons/categories/virtual-worlds.svg" alt="" class="absolute inset-0 m-auto w-2/5 h-2/5">
+    </div>
+    <h3 class="px-5 py-4 text-lg font-semibold">Virtual Worlds</h3>
+  </a>
+
+</div>
+
+
+    </section>
+
+    <section class="mx-auto max-w-5xl px-5 py-12"><div class="mb-8 flex items-end justify-between gap-4"><div>
+      <h2 class="text-3xl font-semibold">Discover More NFTs</h2>
+      <p class="mt-2 text-gray-300">Explore new trending NFTs</p></div>
+      <button class="border-2 border-accent flex items-center gap-3 rounded-2xl px-8 py-3 font-semibold text-xl hover:bg-accent">
+        <img src="assets/icons/categories/Eye.png" alt="Eye">See All
+      </button></div>
+      <div id="nftList" class="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1">
+        <img src="assets/images/nfts/distant-galaxy.png" alt="Distant Galaxy" class="w-full aspect-[9/8] object-cover">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Distant Galaxy</h3>
+          <p class="mt-1 flex items-center gap-2 text-sm"><img src="assets/images/nfts/moon.png" alt="" class="h-6 w-6 rounded-full">MoonDancer</p>
+          <div class="mt-5 flex justify-between font-mono text-sm">
+            <p><span class="block text-gray-400">Price</span>1.63 ETH</p>
+            <p class="text-right"><span class="block text-gray-400">Highest Bid</span>0.33 wETH</p>
+          </div>
+        </div>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1">
+        <img src="assets/images/nfts/life-on-edena.png" alt="Life On Edena" class="w-full aspect-[9/8] object-cover">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">Life On Edena</h3>
+          <p class="mt-1 flex items-center gap-2 text-sm"><img src="assets/images/nfts/nebula.png" alt="" class="h-6 w-6 rounded-full">NebulaKid</p>
+          <div class="mt-5 flex justify-between font-mono text-sm">
+            <p><span class="block text-gray-400">Price</span>1.63 ETH</p>
+            <p class="text-right"><span class="block text-gray-400">Highest Bid</span>0.33 wETH</p>
+          </div>
+        </div>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1">
+        <img src="assets/images/nfts/astro-fiction.png" alt="AstroFiction" class="w-full aspect-[9/8] object-cover">
+        <div class="p-5">
+          <h3 class="text-xl font-semibold">AstroFiction</h3>
+          <p class="mt-1 flex items-center gap-2 text-sm"><img src="assets/images/nfts/space.png" alt="" class="h-6 w-6 rounded-full">Spaceone</p>
+          <div class="mt-5 flex justify-between font-mono text-sm">
+            <p><span class="block text-gray-400">Price</span>1.63 ETH</p>
+            <p class="text-right"><span class="block text-gray-400">Highest Bid</span>0.33 wETH</p>
+          </div>
+        </div>
+      </article>
+      </div>
+    </section>
+
+    <!-- <section class="relative flex min-h-[480px] items-end overflow-hidden bg-accent">
+      <img src="assets/images/banner.png" alt="" class="absolute inset-0 h-full w-full object-cover object-top">
+      <div class="absolute inset-0 bg-gradient-to-t from-accent via-accent/20 to-transparent"></div>
+      <div class="mx-auto max-w-5xl px-5 relative flex w-full flex-wrap items-end justify-between gap-6 py-10">
+        <div>
+          <span class="rounded-2xl bg-card px-5 py-2">Shroomie</span>
+          <h2 class="my-5 text-4xl font-semibold md:text-5xl">Magic Mashrooms</h2>
+          <button class="rounded-2xl bg-white px-12 py-4 font-semibold text-black">See NFT</button>
+        </div>
+        <div class="rounded-2xl bg-card/60 p-6 backdrop-blur">
+          <p class="text-xs">Auction ends in:</p>
+          <div id="countdown" class="mt-1 flex gap-4 font-mono text-4xl font-bold">
+            <div><span id="h">59</span><small class="block text-xs font-normal">Hours</small></div>:
+            <div><span id="m">59</span><small class="block text-xs font-normal">Minutes</small></div>:
+            <div><span id="s">59</span><small class="block text-xs font-normal">Seconds</small></div>
+          </div>
+        </div>
+      </div>
+    </section> -->
+    <section class="relative flex min-h-[460px] items-end overflow-hidden bg-accent md:min-h-[700px]">
+  <img src="assets/images/nfts/mash3.png" alt="" class="absolute inset-0 h-full w-full object-cover object-top">
+  <div class="absolute inset-0 bg-gradient-to-t from-accent via-accent/30 to-transparent"></div>
+
+  <div class="relative mx-auto flex w-full max-w-5xl flex-wrap items-end justify-between gap-8 px-5 py-10 md:py-14">
+
+    <div>
+      <span class="inline-flex items-center gap-3 rounded-full bg-base/80 px-4 py-2 font-semibold">
+        <img src="assets/images/creators/shroomie.png" alt="" class="h-6 w-6 rounded-full object-cover">
+        Shroomie
+      </span>
+
+      <h2 class="my-5 text-4xl font-semibold md:text-6xl">Magic Mashrooms</h2>
+
+      <button class="inline-flex items-center gap-3 rounded-2xl bg-white px-12 py-4 font-semibold text-black hover:opacity-90">
+        <img src="assets/icons/categories/Eye.png" alt="" class="h-5 w-5">
+        See NFT
+      </button>
+    </div>
+
+    <div class="rounded-2xl bg-base/50 px-6 py-5 backdrop-blur">
+      <p class="font-mono text-sm">Auction ends in:</p>
+
+      <div id="countdown" class="mt-2 flex items-start gap-3 font-mono">
+        <div class="text-center">
+          <span id="h" class="block text-4xl font-bold md:text-5xl">59</span>
+          <small class="text-xs">Hours</small>
+        </div>
+        <span class="text-4xl font-bold md:text-5xl">:</span>
+        <div class="text-center">
+          <span id="m" class="block text-4xl font-bold md:text-5xl">59</span>
+          <small class="text-xs">Minutes</small>
+        </div>
+        <span class="text-4xl font-bold md:text-5xl">:</span>
+        <div class="text-center">
+          <span id="s" class="block text-4xl font-bold md:text-5xl">59</span>
+          <small class="text-xs">Seconds</small>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <section class="mx-auto max-w-5xl px-5 py-16"><div class="mb-8 flex items-end justify-between gap-4"><div><h2 class="text-3xl font-semibold">How It Works</h2><p class="mt-2 text-gray-300">Find out how to get started</p></div></div>
+      <div class="grid gap-7 md:grid-cols-3">
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 p-5 text-center">
+        <img src="assets/icons/categories/Icon1.png" alt="" class="mx-auto w-44 rounded-xl">
+        <h3 class="mt-4 text-xl font-semibold">Setup Your Wallet</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-300">Set up your wallet of choice. Connect it to the marketplace by clicking the wallet icon in the top right corner.</p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 p-5 text-center">
+        <img src="assets/icons/categories/Icon2.png" alt="" class="mx-auto w-44 rounded-xl">
+        <h3 class="mt-4 text-xl font-semibold">Create Collection</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-300">Upload your work and setup your collection. Add a description, social links and floor price.</p>
+      </article>
+      <article class="rounded-2xl bg-card overflow-hidden transition hover:-translate-y-1 p-5 text-center">
+        <img src="assets/icons/categories/Icon3.png" alt="" class="mx-auto w-44 rounded-xl">
+        <h3 class="mt-4 text-xl font-semibold">Start Earning</h3>
+        <p class="mt-2 text-sm leading-6 text-gray-300">Choose between auctions and fixed-price listings. Start earning by selling your NFTs or trading others.</p>
+      </article>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-5xl px-5 pb-16">
+      <div class="grid items-center gap-10 rounded-3xl bg-card p-6 md:grid-cols-2 md:p-12">
+        <img src="assets/images/nfts/Photo.png" alt="Astronaut reading" class="w-full rounded-2xl">
+        <div><h2 class="text-4xl font-semibold">Join Our Weekly Digest</h2>
+          <p class="mt-3 text-lg">Get exclusive promotions &amp; updates straight to your inbox.</p>
+          <form class="subscribe mt-6 max-w-md" novalidate>
+          <div class="flex overflow-hidden rounded-2xl bg-white">
+            <input type="email" aria-label="Email" placeholder="Enter your email here" class="min-w-0 flex-1 px-5 py-4 text-black outline-none">
+            <button class="rounded-2xl bg-accent px-6 font-semibold">Subscribe</button>
+          </div>
+          <p class="msg mt-2 h-5 text-sm" role="status"></p>
+        </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-card">
+    <div class="mx-auto max-w-5xl px-5 grid gap-10 py-10 md:grid-cols-4">
+      <div> <p class="font-mono text-lg font-bold flex items-center gap-3">
+          <img class="h-8 w-8" src="assets/icons/categories/Storefront.png" alt="" />
+          NFT Marketplace
+        </p>
+        <p class="mt-4 text-gray-300">NFT Marketplace UI created with Anima for Figma.</p>
+        <p class="mt-4 text-gray-300">Join our community</p>
+        <div class="mt-2 flex gap-4 text-sm text-gray-400"><img src="assets/icons/categories/DiscordLogo.png" alt="Discord" ><img src="assets/icons/categories/YoutubeLogo.png" alt="YouTube" ><img src="assets/icons/categories/TwitterLogo.png" alt="Twitter" ><img src="assets/icons/categories/InstagramLogo.png" alt="Instagram" ></div>
+      </div>
+      
+      <div><h3 class="font-mono text-lg font-bold">Explore</h3><div class="mt-4 flex flex-col gap-3 text-gray-300"><a href="#trending" class="hover:text-accent">Marketplace</a><a href="#creators" class="hover:text-accent">Rankings</a><button class="wallet text-left hover:text-accent">Connect a wallet</button></div></div>
+      <div class="md:col-span-2"><h3 class="font-mono text-lg font-bold">Join Our Weekly Digest</h3>
+        <p class="mt-4 text-gray-300">Get exclusive promotions &amp; updates straight to your inbox.</p>
+        <form class="subscribe mt-6 max-w-md" novalidate>
+          <div class="flex overflow-hidden rounded-2xl bg-white">
+            <input type="email" aria-label="Email" placeholder="Enter your email here" class="min-w-0 flex-1 px-5 py-4 text-black outline-none">
+            <button class="rounded-2xl bg-accent px-6 font-semibold">Subscribe</button>
+          </div>
+          <p class="msg mt-2 h-5 text-sm" role="status"></p>
+        </form></div>
+    </div>
+    <p class="mx-auto max-w-5xl px-5 border-t border-gray-500 py-4 text-sm text-gray-400">&copy; NFT Market. Use this template freely.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
 </html>
+
